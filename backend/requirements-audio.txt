@@ -1,0 +1,7 @@
+# Voice emotion model (emotion2vec+). Large download; the app still works without it.
+# On Linux without a GPU, install the small CPU builds of torch first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+funasr>=1.2
+modelscope>=1.20
+torch>=2.2
+torchaudio>=2.2

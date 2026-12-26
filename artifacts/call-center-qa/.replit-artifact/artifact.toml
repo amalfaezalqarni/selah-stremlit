@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "SELAH"
+description = "SELAH is a bilingual call-center analytics and quality assurance dashboard for supervisors to review performance, manage recordings and knowledge documents, analyze calls, and export quality reports."
+version = "1.0.0"
+id = "artifacts/call-center-qa"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21082
+
+[services.development]
+run = "pnpm --filter @workspace/call-center-qa run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/call-center-qa", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/call-center-qa/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21082"
+BASE_PATH = "/"

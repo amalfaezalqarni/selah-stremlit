@@ -1,0 +1,4 @@
+# For the Streamlit version (also read by Streamlit Community Cloud).
+-r backend/requirements.txt
+streamlit>=1.46
+pandas>=2
